@@ -1,5 +1,5 @@
 // Offline support: serve the app from cache when there is no connection.
-const CACHE = 'dayloop-v1'
+const CACHE = 'dayloop-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg'])))
@@ -15,6 +15,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET') return
   const url = new URL(req.url)
+  // The Week at a Glance app in /week/ has its own worker and cache.
+  if (url.origin === location.origin && url.pathname.includes('/week/')) return
   if (url.origin !== location.origin && !url.hostname.endsWith('fonts.googleapis.com') && !url.hostname.endsWith('fonts.gstatic.com')) return
 
   // Pages: network first so updates show up, cache as fallback.
