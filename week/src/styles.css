@@ -60,7 +60,7 @@ h1, h3, h4 { margin: 0; }
   background: #fff8; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600;
 }
 .app-switch:hover { background: #fff; }
-@media (max-width: 640px) { .app-switch span { display: none; } .app-switch { width: 40px; justify-content: center; padding: 0; } }
+@media (max-width: 640px) { .app-switch { padding: 0 12px; } }
 
 .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 20px 0 18px; }
 .chip { border-radius: 14px; padding: 9px 11px 10px; min-height: 62px; display: flex; flex-direction: column; gap: 3px; }
