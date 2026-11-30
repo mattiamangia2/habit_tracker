@@ -1,5 +1,5 @@
 // Offline support for Week at a Glance (scope: /week/)
-const CACHE = 'week-v1'
+const CACHE = 'week-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg'])))
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   // Pages: network first so updates show up, cache as fallback.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone()
           caches.open(CACHE).then((c) => c.put('./index.html', copy))
