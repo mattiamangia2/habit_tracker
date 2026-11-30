@@ -93,6 +93,8 @@ p { margin: 4px 0; }
 .tab:hover { color: var(--text); }
 .tab.on { background: var(--text); color: var(--ink); }
 .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.app-switch { color: var(--text); text-decoration: none; }
+.app-switch:hover { border-color: var(--line-2); background: var(--panel-2); }
 .pill {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px;
   background: var(--panel); border: 1px solid var(--line); font-size: 13px; white-space: nowrap;

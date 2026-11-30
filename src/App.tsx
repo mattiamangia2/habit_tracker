@@ -116,6 +116,10 @@ export default function App() {
             ))}
           </nav>
           <div className="top-right">
+            <a className="pill app-switch" href="./week/" title="Switch to Week at a Glance">
+              <Icon name="grid" size={15} />
+              <span className="hide-sm">My week</span>
+            </a>
             <button className="pill" onClick={() => go('today')} title="Done today">
               <Ring value={t.due ? t.done / t.due : 0} size={18} stroke={3} color={t.due && t.done === t.due ? 'var(--good)' : 'var(--text)'} />
               <b>
