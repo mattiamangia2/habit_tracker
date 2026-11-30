@@ -55,6 +55,12 @@ h1, h3, h4 { margin: 0; }
 .top h1 em { color: var(--accent); }
 .gear { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: #fff8; flex: none; }
 .gear:hover { background: #fff; }
+.app-switch {
+  height: 40px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; flex: none;
+  background: #fff8; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.app-switch:hover { background: #fff; }
+@media (max-width: 640px) { .app-switch span { display: none; } .app-switch { width: 40px; justify-content: center; padding: 0; } }
 
 .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 20px 0 18px; }
 .chip { border-radius: 14px; padding: 9px 11px 10px; min-height: 62px; display: flex; flex-direction: column; gap: 3px; }

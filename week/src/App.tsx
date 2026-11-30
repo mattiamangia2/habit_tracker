@@ -35,6 +35,9 @@ export default function App() {
         <h1>
           Your week at a glance. <em>it's handled.</em>
         </h1>
+        <a className="app-switch" href="../" title="Switch to Dayloop habits">
+          ✓ <span>Habits</span>
+        </a>
         <button className="gear" onClick={() => setSettings(true)} aria-label="Settings">
           ⚙
         </button>
