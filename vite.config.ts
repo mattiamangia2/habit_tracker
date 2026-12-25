@@ -7,10 +7,11 @@ export default defineConfig({
   base: './',
   build: {
     rollupOptions: {
-      // Two apps: Dayloop at the root, Week at a Glance in /week/.
+      // Two apps (Dayloop at the root, Week at a Glance in /week/) and the prompts page.
       input: {
         main: resolve(__dirname, 'index.html'),
         week: resolve(__dirname, 'week/index.html'),
+        prompts: resolve(__dirname, 'prompts/index.html'),
       },
     },
   },

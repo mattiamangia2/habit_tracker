@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120f0e" />
+    <meta name="description" content="Five free Claude prompts to plan, review and fix your habits. They work with Dayloop, a free habit tracker." />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Free habit prompts for Claude · Dayloop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="../">Dayloop</a>
+        <h1>5 free Claude prompts for your habits</h1>
+        <p>Copy one, paste it in Claude and answer its questions. They work with <a href="../">Dayloop</a>, a free habit tracker with no account.</p>
+      </header>
+
+      <article class="card" id="2027">
+        <h2>Plan your 2027</h2>
+        <p>Claude asks you 4 questions, picks 3 habits at most, and creates a file that opens in Dayloop.</p>
+        <p class="need">You need: nothing. Start from zero.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="p-2027" aria-label="Copy prompt: Plan your 2027">Copy prompt</button>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <pre id="p-2027">Be my habit coach and build my 2027 plan. At the end you will give me a file that I can open in Dayloop, a free habit tracker.
+
+1. Ask me these questions one at a time, and wait for each answer:
+   - What would you like to be different by the end of 2027?
+   - What did you try in 2026 that did not last, and what got in the way?
+   - What does a normal weekday look like, from waking up to going to bed?
+   - How many minutes a day can you really give to this?
+2. Suggest 3 habits at most. Each one must be small enough to do on a bad day, and have a fixed moment and fixed weekdays. The total must fit the minutes I gave you.
+3. For each habit, tell me in one sentence why it fits my answers. Ask me what I want to change, and wait.
+4. When I say yes, create a file called dayloop-2027.json with my habits, empty logs ({}) and createdAt set to 2027-01-01, or to today if that date has passed. Check that it is valid JSON before you give it to me.
+5. Finish with these steps: open https://mattiamangia2.github.io/habit_tracker/, tap the gear, tap Import backup, choose the file. Warn me that importing replaces the habits already in the app, so I should tap Export backup first if I use it already.
+
+DAYLOOP FILE FORMAT (a .json file)
+{"version":1,"name":"","isSample":false,"habits":[...],"logs":{...}}
+Each habit has:
+- id: unique text such as "h-read"
+- name: short text
+- icon: one of sunrise, sun, moon, lotus, pulse, run, walk, drop, language, book, pen, mountain, dumbbell, leaf, apple, coffee, bed, phone, noPhone, music, guitar, code, heart, brain, bike, swim, pill, broom, money, plant, sparkle, stretch
+- color: one of #f2b54a #9b6bd6 #e0c9a6 #d65a3a #5aa9c9 #e86a8a #8fbf8a #ff8a5c
+- kind: "check" (yes or no), "count" or "minutes"
+- target: a number (always 1 for "check")
+- unit: only for "count", for example "glasses"
+- time: "morning", "afternoon", "evening" or "any"
+- days: 7 true/false values, Monday first
+- createdAt: start date, YYYY-MM-DD
+logs holds one entry per date: {"2027-01-04":{"h-read":1}}. A habit is due on its days from createdAt onwards, and done when the value is equal to or above target.</pre>
+        </details>
+      </article>
+
+      <article class="card" id="year">
+        <h2>Review your year</h2>
+        <p>Your whole year on one page: best month, hardest weekday, and the habit that slipped the most.</p>
+        <p class="need">You need: a Dayloop backup, or screenshots from another habit tracker.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="p-year" aria-label="Copy prompt: Review your year">Copy prompt</button>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <pre id="p-year">Turn my habit data into a one-page review of my 2026. I am attaching a Dayloop backup (.json), or screenshots from another habit tracker.
+
+1. Read all the data first. Use code to count, and never estimate a number. If something is missing or hard to read in a screenshot, ask me.
+2. Make one web page that I can open and screenshot, dark background, warm orange accents, easy to read on a phone. Show:
+   - days tracked, check-ins done, completion rate and longest perfect streak
+   - a calendar of the whole year, one square per day, brighter when I did more
+   - completion month by month, with my best and hardest month
+   - my most reliable habit and the one that slipped the most
+   - my best and worst weekday
+3. Under the page, write 3 things my data says about me that I may not have noticed, each with its number. Do not guess the reasons: ask me.
+4. Finish with one question about 2027.
+
+How to count in a Dayloop file: a habit is due on a date if the date is on or after its createdAt and its weekday is true in days (Monday first). It is done when the value in logs is equal to or above target. A date missing from logs counts as nothing done. A perfect day is a day when every due habit is done. Skip days with nothing due when you count streaks. Count only 2026, and leave out today because it is not finished. If isSample is true, tell me that this is sample data.</pre>
+        </details>
+      </article>
+
+      <article class="card" id="sunday">
+        <h2>Sunday review</h2>
+        <p>Five minutes to compare this week with the last 4 and plan the next one.</p>
+        <p class="need">You need: a Dayloop backup, or screenshots from another habit tracker.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="p-sunday" aria-label="Copy prompt: Sunday review">Copy prompt</button>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <pre id="p-sunday">Be my Sunday review. It should take 5 minutes. I am attaching a Dayloop backup (.json), or screenshots of this week from another habit tracker.
+
+1. Use code to compare this week (Monday to today) with the 4 weeks before it. Show me one short table: each habit, done out of due this week, and its usual rate.
+2. Tell me one win and one habit to watch, each with its number.
+3. Ask me: "What is different about next week?" (travel, deadlines, guests) and wait for my answer.
+4. Give me a plan for next week with one line per day, Monday to Sunday. On the heavy days, use a 2-minute version of the habit.
+5. End with one sentence that I can put on my lock screen.
+
+If I missed most of the week, skip the table and help me choose the one habit to restart tomorrow. Keep the whole answer under 200 words, without counting the table.
+
+How to count in a Dayloop file: a habit is due on a date if the date is on or after its createdAt and its weekday is true in days (Monday first). It is done when the value in logs is equal to or above target. A date missing from logs counts as nothing done.</pre>
+        </details>
+      </article>
+
+      <article class="card" id="why">
+        <h2>Why does this habit fail?</h2>
+        <p>Claude looks for the pattern behind a habit you keep dropping, and suggests one change.</p>
+        <p class="need">You need: a Dayloop backup, or screenshots from another habit tracker.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="p-why" aria-label="Copy prompt: Why does this habit fail?">Copy prompt</button>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <pre id="p-why">Find out why one of my habits keeps failing. I am attaching a Dayloop backup (.json), or screenshots from another habit tracker.
+
+1. Ask me which habit I want to understand. If I am not sure, pick the one with the lowest completion in the last 8 weeks.
+2. Use code to check these four things, and show me the numbers in a small table:
+   - completion by weekday
+   - what happens on the day after I miss it: do I come back or miss again?
+   - whether I do it more on days when I also do another habit
+   - whether it got better or worse over the last 8 weeks
+3. Tell me the strongest pattern in plain words. If there are fewer than 20 due days, say that the data is too thin to be sure.
+4. Ask me 2 questions about what happens on the days I miss it, and wait for my answers.
+5. Suggest one change only: smaller, a different time, different days, or attached to a habit that already works. Tell me what number would show that it worked after 2 weeks.
+
+How to count in a Dayloop file: a habit is due on a date if the date is on or after its createdAt and its weekday is true in days (Monday first). It is done when the value in logs is equal to or above target. A date missing from logs counts as nothing done. Leave out today because it is not finished.</pre>
+        </details>
+      </article>
+
+      <article class="card" id="reset">
+        <h2>Cut down to 3 habits</h2>
+        <p>Keep, shrink or pause. You get a new file for Dayloop with the history of the habits you keep.</p>
+        <p class="need">You need: a Dayloop backup.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="p-reset" aria-label="Copy prompt: Cut down to 3 habits">Copy prompt</button>
+          <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <pre id="p-reset">I am tracking too many habits. Help me cut them down to 3 and give me back a file for Dayloop. I am attaching my Dayloop backup (.json).
+
+1. Use code to work out the completion of each habit over the last 8 weeks. A habit is due on its days from createdAt onwards, and done when the value in logs is equal to or above target. Leave out today.
+2. Put each habit in one group and show me a table:
+   - Keep: it works and it matters
+   - Shrink: it matters, but the target is too big
+   - Pause: it can wait
+   Ask me which habits matter most before you decide, and wait for my answer.
+3. Propose 3 habits at most, with the new targets. Ask me if I agree, and wait.
+4. When I say yes, use code to create dayloop-reset.json from my file:
+   - copy every habit I keep with the same id, icon, color and createdAt
+   - change only the target, days or time we agreed, and the name if it contains the old number
+   - remove the paused habits, and remove their entries from logs
+   - leave all the other logs exactly as they are
+   Check that the file is valid JSON and that the kept habits have the same number of log entries as before.
+5. If a target changed, warn me that Dayloop will also use the new target for past days, so old numbers can change.
+6. Tell me to keep my original backup, because the paused habits and their history are only there. Then: open Dayloop, tap the gear, tap Import backup, choose the new file.
+
+In the file, target is a number, days is 7 true/false values with Monday first, and time is "morning", "afternoon", "evening" or "any". Keep every other field as it is.</pre>
+        </details>
+      </article>
+
+      <section class="card" id="help">
+        <h2>How to get your Dayloop file</h2>
+        <ol>
+          <li>Open <a href="../">Dayloop</a> on the device where you track your habits.</li>
+          <li>Tap the gear, then <strong>Export backup</strong>.</li>
+          <li>Attach the file in Claude, together with the prompt.</li>
+        </ol>
+        <p>If Claude gives you a new file, use <strong>Import backup</strong> in the same place. Importing replaces what is in the app, so export a backup first.</p>
+        <p>Dayloop keeps your habits in your browser. When you attach the file, Claude receives your habits and their history, so remove anything you prefer to keep private.</p>
+      </section>
+    </main>
+    <p class="sr" role="status" id="status"></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

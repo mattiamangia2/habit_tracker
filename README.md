@@ -96,6 +96,7 @@ Project layout:
 
 - `src/`: Dayloop
 - `week/`: Week at a Glance (`week/index.html` and `week/src/`)
+- `prompts/`: a public page with five Claude prompts, at `/prompts/` (link to one with `#2027`, `#year`, `#sunday`, `#why` or `#reset`)
 - `public/`: icons, manifests and offline workers (`public/week/` for the second app)
 - `docs/screenshots/`: the images in this README
 

@@ -1,0 +1,72 @@
+/* Same sunset palette as Dayloop (src/styles.css). */
+:root {
+  --bg: #0c0a09;
+  --panel: #1a1615;
+  --panel-2: #221d1b;
+  --line: #352e2a;
+  --text: #f5efe9;
+  --ink: #17110f;
+  --dim: #a89c93;
+  --accent: #ff8a5c;
+  --good: #8fbf8a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+header { padding: 8px 4px 16px; }
+h1 { margin: 20px 0 8px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+p { margin: 0 0 8px; }
+a { color: var(--accent); }
+.brand { color: var(--text); font-weight: 700; text-decoration: none; }
+.card {
+  margin-top: 14px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  scroll-margin-top: 14px;
+}
+.card:target { border-color: var(--accent); }
+.need { color: var(--dim); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary { min-width: 142px; background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn.done { background: var(--good); border-color: var(--good); }
+summary { padding: 10px 0; color: var(--dim); font-size: 14px; cursor: pointer; }
+pre {
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 12px;
+  font: 13px/1.55 'JetBrains Mono', ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+ol { margin: 0 0 8px; padding-left: 22px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

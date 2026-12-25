@@ -17,6 +17,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url)
   // The Week at a Glance app in /week/ has its own worker and cache.
   if (url.origin === location.origin && url.pathname.includes('/week/')) return
+  // The prompts page is separate: caching it here would replace the app's offline page.
+  if (url.origin === location.origin && url.pathname.includes('/prompts/')) return
   if (url.origin !== location.origin && !url.hostname.endsWith('fonts.googleapis.com') && !url.hostname.endsWith('fonts.gstatic.com')) return
 
   // Pages: network first so updates show up, cache as fallback.
